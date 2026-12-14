@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: odoo-pv 
+  namespace: icgroup
+  labels:
+    env: prod
+    app: odoo
+    type: local
+spec:
+  capacity: 
+    storage: 5Gi
+  volumeMode: Filesystem
+  accessModes:
+    - ReadWriteOncd
+  PersistentVolumeReclaimPolicy: Delete
+  StorageClassName: maual
+  hostPath:
+    path: /data-odoo
+
