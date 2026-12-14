@@ -21,8 +21,8 @@ RUN apt-get update && \
     pip3 install --no-cache-dir flask
 
 # Variables d'environnement
-ENV ODOO_URL="odoo.com"
-ENV PGADMIN_URL="pgadmin.org"
+ENV ODOO_URL='https://www.odoo.com/' 
+ENV PGADMIN_URL='https://www.pgadmin.org'
 
 # On expose le port
 EXPOSE 8080
