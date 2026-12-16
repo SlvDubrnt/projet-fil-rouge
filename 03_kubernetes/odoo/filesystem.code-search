@@ -1,0 +1,23 @@
+# Query: filesystem
+# ContextLines: 1
+
+4 results - 4 files
+
+03_kubernetes/odoo/odoo-pvc.yml:
+  13        storage: 5Gi
+  15    accessModes:
+
+03_kubernetes/pgadmin/pgadmin-pv.yml:
+  12      storage: 5Gi
+  13:   volumeMode: Filesystem
+  14    accessModes:
+
+03_kubernetes/postgres/postgres-pv.yml:
+  11      storage: 5Gi
+  12:   volumeMode: Filesystem
+  13    accessModes:
+
+03_kubernetes/postgres/postgres-pvc.yml:
+  13        storage: 5Gi
+  14:   volumeMode: Filesystem
+  15    accessModes:

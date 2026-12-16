@@ -29,26 +29,22 @@ spec:
               secretKeyRef:
                 key: password 
                 name: postgres-secret
-        resources:
-          limits:
-            memory: "128Mi"
-            cpu: "500m"
         ports:
         - containerPort: 80
         volumeMounts:
-        - name: pgadmin-storage
+        - name: pgadmin-persistent-storage
           mountpath: /pgadmin4/servers.json
           subPath: servers.json
-        - name: pgadmin-storage-data
+        - name: pgadmin-persistent-storage-data
           mountPath: /var/lib/pgadmin
       volumes:
-      - name: pgadmin-storage
+      - name: pgadmin-persistent-storage
         configMap:
           name: pgadmin-cm
           items:
           - key: servers.json
             path: servers.json
-      - name: pgaadmin-storage
+      - name: pgaadmin-persistent-storage-data
         persistentVolumeClaim:
           clairName: pgadmin-pvc
 

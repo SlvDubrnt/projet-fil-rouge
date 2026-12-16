@@ -34,26 +34,22 @@ spec:
             secretKeyRef:
               key: password
               name: odoo-secret
-        # resources:
-        #   limits:
-        #     memory: "128Mi"
-        #     cpu: "500m"
         ports:
         - containerPort: 8069
         volumeMounts:
-        - name: odoo-storage
+        - name: odoo-persistent-storage
           mountPath: /var/lib/odoo
-        - name: odoo-storage-config  
+        - name: odoo-persistent-storage-odoo
           mountPath: /etc/odoo
-        - name: odoo-storage-addons
+        - name: odoo-persistent-storage-extras
           mountPath: /mnt/extra-addons 
       volumes:
-      - name: odoo-storage
+      - name: odoo-persistent-storage
         persistentVolumeClaim:
           claimName: odoo-pvc
-      - name: odoo-storage-config
+      - name: odoo-persistent-storage-odoo
         hostPath:
           path: /data-odoo/config
-      - name: odoo-storage-addons
+      - name: odoo-persistent-storage-extras
         hostPath:
           path: /data-odoo/addons

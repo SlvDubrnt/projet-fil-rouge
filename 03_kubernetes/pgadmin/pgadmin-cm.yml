@@ -15,8 +15,6 @@ data:
               "Name": "devops projet",
               "Group": "database group",
               "Port": 5432,
-              "Username": "odoo",
-              "Password": "myodoo",
               "Host": "postgres-svc",
               "SSLMode": "prefer",
               "MaintenanceDB": "postgres"

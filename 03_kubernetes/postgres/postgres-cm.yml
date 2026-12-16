@@ -5,7 +5,7 @@ metadata:
   namespace: icgroup
   labels:
     env: prod
-    
+    app: postgres  
 data:
   user: odoo
   database: postgres
