@@ -12,9 +12,9 @@ spec:
     storage: 5Gi
   volumeMode: Filesystem
   accessModes:
-    - ReadWriteOncd
+    - ReadWriteOnce
   PersistentVolumeReclaimPolicy: Delete
-  StorageClassName: maual
+  StorageClassName: manual
   hostPath:
     path: /data-odoo
 
