@@ -11,6 +11,5 @@ spec:
   resources:
     requests:
       storage: 5Gi
-  volumeMode: Filesystem
   accessModes:
     - ReadWriteOnce
