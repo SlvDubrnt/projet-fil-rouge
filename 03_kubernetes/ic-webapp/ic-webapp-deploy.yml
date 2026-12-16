@@ -31,5 +31,4 @@ spec:
               name: ic-webapp-cm
         ports:
         - containerPort: 8080
-        imagePullSerets:
-          - name: github-regcred        
+      
