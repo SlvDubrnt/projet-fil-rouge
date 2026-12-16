@@ -21,14 +21,14 @@ spec:
         env:
         - name: PGADMIN_DEFAULT_EMAIL
           valueFrom:
-            configKeyRef:
+            configMapKeyRef:
               key: email 
               name: pgadmin-cm
         - name: PGADMIN_DEFAULT_PASSWORD
-            valueFrom:
-              secretKeyRef:
-                key: password 
-                name: postgres-secret
+          valueFrom:
+            secretKeyRef:
+              name: pgadmin-secret
+              key: password
         ports:
         - containerPort: 80
         volumeMounts:
