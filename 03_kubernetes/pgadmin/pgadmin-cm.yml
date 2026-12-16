@@ -1,0 +1,26 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: pgadmin-cm
+  namespace: icgroup
+  labels: 
+    env: prod
+    app: pgadmin
+data:
+  email: toto@toto.fr
+  servers.json: |
+    {
+      "Servers": {
+          "1": {
+              "Name": "devops projet",
+              "Group": "database group",
+              "Port": 5432,
+              "Username": "odoo",
+              "Password": "myodoo",
+              "Host": "postgres-svc",
+              "SSLMode": "prefer",
+              "MaintenanceDB": "postgres"
+          }
+      }
+    }
+

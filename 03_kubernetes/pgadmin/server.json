@@ -1,0 +1,14 @@
+{
+    "Servers": {
+        "1": {
+            "Name": "devops projet",
+            "Group": "database group",
+            "Port": 5432,
+            "Username": "odoo",
+            "Password": "myodoo",
+            "Host": "odoo_database",
+            "SSLMode": "prefer",
+            "MaintenanceDB": "postgres"
+        }
+    }
+}
