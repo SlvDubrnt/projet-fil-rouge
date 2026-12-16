@@ -13,5 +13,5 @@ spec:
     - ReadWriteOnce
   persistentVolumeReclaimPolicy: Delete
   storageClassName: manual
-  hostPaths:
+  hostPath:
     path: /data-postgres
