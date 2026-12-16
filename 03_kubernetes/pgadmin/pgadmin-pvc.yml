@@ -6,6 +6,7 @@ metadata:
   labels: 
     env: prod
     app: pgadmin
+    type: local
 spec:
   resources:
     requests:
