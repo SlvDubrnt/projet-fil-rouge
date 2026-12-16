@@ -12,8 +12,8 @@ spec:
     storage: 10Gi
   accessModes:
     - ReadWriteOnce
-  PersistentVolumeReclaimPolicy: Delete
-  StorageClassName: manual
+  persistentVolumeReclaimPolicy: Delete
+  storageClassName: manual
   hostPath:
     path: /data-odoo
 
