@@ -19,12 +19,12 @@ spec:
       - name: odoo
         image: odoo:17.0
         env:
-        - name: HOST
+        - name: DB_HOST
           valueFrom: 
             configMapKeyRef:
               key: host
               name: odoo-cm
-        - name: USER
+        - name: DB_USER
           valueFrom:
             configMapKeyRef:
               key: user
@@ -44,7 +44,6 @@ spec:
             subPath: odoo.conf              # On cherche la clé 'odoo.conf' dans le ConfigMap
           - name: odoo-persistent-storage-extras
             mountPath: /mnt/extra-addons 
-
       volumes:
         - name: odoo-persistent-storage
           persistentVolumeClaim:
