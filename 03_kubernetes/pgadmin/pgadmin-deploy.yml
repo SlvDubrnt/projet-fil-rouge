@@ -33,7 +33,7 @@ spec:
         - containerPort: 80
         volumeMounts:
         - name: pgadmin-persistent-storage
-          mountpath: /pgadmin4/servers.json
+          mountPath: /pgadmin4/servers.json
           subPath: servers.json
         - name: pgadmin-persistent-storage-data
           mountPath: /var/lib/pgadmin
