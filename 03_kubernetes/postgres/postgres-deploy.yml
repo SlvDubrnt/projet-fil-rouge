@@ -24,12 +24,12 @@ spec:
             configMapKeyRef:
               key: database
               name: postgres-cm
-        - name: POSTGRES-USER
+        - name: POSTGRES_USER
           valueFrom:
             configMapKeyRef:
               key: user
               name: postgres-cm
-        - name: POSTGRES-PASSWORD
+        - name: POSTGRES_PASSWORD
           valueFrom:
             secretKeyRef:
               key: password
@@ -38,7 +38,7 @@ spec:
         - containerPort: 5432
         volumeMounts:
         - name: postgres-storage
-          mountPath: /var/lib/postgressql/datapgdata
+          mountPath: /var/lib/postgresql/datapgdata
       volumes:
       - name: postgres-storage
         persistentVolumeClaim:
