@@ -40,8 +40,7 @@ spec:
         - name: odoo-persistent-storage
           mountPath: /var/lib/odoo
         - name: odoo-persistent-storage-odoo
-          mountPath: /etc/odoo/odoo.conf
-          subPath: oddo.conf
+          mountPath: /etc/odoo
         - name: odoo-persistent-storage-extras
           mountPath: /mnt/extra-addons 
       volumes:
