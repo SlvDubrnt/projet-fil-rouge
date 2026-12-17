@@ -44,7 +44,6 @@ spec:
             subPath: odoo.conf              # On cherche la clé 'odoo.conf' dans le ConfigMap
           - name: odoo-persistent-storage-extras
             mountPath: /mnt/extra-addons 
-
       volumes:
         - name: odoo-persistent-storage
           persistentVolumeClaim:
