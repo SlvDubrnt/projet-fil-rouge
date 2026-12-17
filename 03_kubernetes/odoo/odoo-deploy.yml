@@ -29,7 +29,7 @@ spec:
             configMapKeyRef:
               key: user
               name: odoo-cm
-        - name: ODOO-PASSWORD
+        - name: ODOO_PASSWORD
           valueFrom:
             secretKeyRef:
               key: password
