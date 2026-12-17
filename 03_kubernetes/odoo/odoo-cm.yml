@@ -12,3 +12,4 @@ data:
     db_user = odoo
     db_host = postgres-svc
   host: postgres-svc
+  user: odoo
