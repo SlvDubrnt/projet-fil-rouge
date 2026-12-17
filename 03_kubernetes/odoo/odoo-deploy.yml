@@ -37,20 +37,21 @@ spec:
         ports:
         - containerPort: 8069
         volumeMounts:
-        - name: odoo-persistent-storage
-          mountPath: /var/lib/odoo
-        - name: odoo-persistent-storage-odoo
-          mountPath: /etc/odoo/odoo.conf
-          subPath: odoo.conf
-        - name: odoo-persistent-storage-extras
-          mountPath: /mnt/extra-addons 
+          - name: odoo-persistent-storage
+            mountPath: /var/lib/odoo
+          - name: odoo-config-volume        # On change le nom pour éviter la confusion
+            mountPath: /etc/odoo/odoo.conf
+            subPath: odoo.conf              # On cherche la clé 'odoo.conf' dans le ConfigMap
+          - name: odoo-persistent-storage-extras
+            mountPath: /mnt/extra-addons 
+
       volumes:
-      - name: odoo-persistent-storage
-        persistentVolumeClaim:
-          claimName: odoo-pvc
-      - name: odoo-persistent-storage-odoo
-        hostPath:
-          path: /data-odoo/config
-      - name: odoo-persistent-storage-extras
-        hostPath:
-          path: /data-odoo/addons
+        - name: odoo-persistent-storage
+          persistentVolumeClaim:
+            claimName: odoo-pvc
+        - name: odoo-config-volume        # Nouveau nom clair
+          configMap:
+            name: odoo-cm                 # Ton ConfigMap doit contenir une clé nommée 'odoo.conf'
+        - name: odoo-persistent-storage-extras
+          hostPath:
+            path: /data-odoo/addons
