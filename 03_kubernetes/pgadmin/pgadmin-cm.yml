@@ -7,12 +7,12 @@ metadata:
     env: prod
     app: pgadmin
 data:
-  email: toto@toto.fr
+  email: cool.mamounette85@gmail.com
   servers.json: |
     {
       "Servers": {
           "1": {
-              "Name": "devops projet",
+              "Name": "SpyRpi01",
               "Group": "database group",
               "Port": 5432,
               "Host": "postgres-svc",
