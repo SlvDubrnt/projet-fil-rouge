@@ -7,7 +7,7 @@ metadata:
     env: prod
     app: pgadmin
 data:
-  email: toto@toto.com
+  email: titi@titi.com
   servers.json: |
     {
       "Servers": {
