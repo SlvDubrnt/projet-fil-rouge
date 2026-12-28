@@ -1,0 +1,80 @@
+services:
+  # --- BASE DE DONNÉES ---
+  mydb:
+    container_name: odoo_database
+    image: postgres:15
+    environment:
+      - POSTGRES_DB=postgres
+      - POSTGRES_PASSWORD=myodoo
+      - POSTGRES_USER=odoo
+      - PGDATA=/var/lib/postgresql/data/pgdata
+    volumes:
+      - odoo-db-data:/var/lib/postgresql/data/pgdata
+
+  # --- ODOO ---
+  web:
+    image: odoo:17.0
+    container_name: web
+    depends_on:
+      - mydb
+    ports:
+      - "8069:8069"
+    environment:
+      - HOST=mydb
+      - USER=odoo
+      - PASSWORD=myodoo
+    volumes:
+      - odoo-web-data:/var/lib/odoo
+      - ./addons:/mnt/extra-addons
+
+  # --- PGADMIN ---
+  pgadmin:
+    image: dpage/pgadmin4
+    container_name: pgadmin
+    ports:
+      - "80:80"
+    environment:
+      - PGADMIN_DEFAULT_EMAIL=cool.mamounette85@gmail.com
+      - PGADMIN_DEFAULT_PASSWORD=pgadmin
+    volumes:
+      - ./servers.json:/pgadmin4/servers.json
+
+  # --- TON APPLICATION WEB ---
+  ic-webapp:
+    image: slvdub/ic-webapp:v1
+    container_name: ic-webapp
+    ports:
+      - "8080:8080"
+    environment:
+      # MAGIE : On utilise les noms des services Docker au lieu des IPs publiques !
+      # C'est beaucoup plus stable et rapide.
+      - ODOO_URL=http://web:8069/
+      - PGADMIN_URL=http://pgadmin:80
+    depends_on:
+      - web
+      - pgadmin
+      - mydb
+
+  # --- INTERFACE GRAPHIQUE DANS LE NAVIGATEUR (Firefox) ---
+  webtop:
+    image: lscr.io/linuxserver/webtop:ubuntu-xfce
+    container_name: webtop
+    security_opt:
+      - seccomp:unconfined
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Europe/Paris
+      - KASM_VNC_SECURE=false
+      - KASM_VNC_SSL=false  # On ajoute cette variante pour être sûr
+      - LIBGL_ALWAYS_SOFTWARE=1 
+    ports:
+      - "3000:3000"
+      - "3001:3001"
+    restart: unless-stopped
+
+
+volumes:
+  odoo-web-data:
+  odoo-db-data:
+
