@@ -48,8 +48,8 @@ services:
     environment:
       # MAGIE : On utilise les noms des services Docker au lieu des IPs publiques !
       # C'est beaucoup plus stable et rapide.
-      - ODOO_URL=http://web:8069/
-      - PGADMIN_URL=http://pgadmin:80
+      - ODOO_URL=${ODOO_URL}
+      - PGADMIN_URL=${PGADMIN_URL}
     depends_on:
       - web
       - pgadmin
